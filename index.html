@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Dart Tahtası</title>
+  <style>
+    body {
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+      font-family: Arial;
+      flex-direction: column;
+    }
+
+    .board {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: repeating-radial-gradient(
+        circle,
+        red 0 20px,
+        white 20px 40px
+      );
+      position: relative;
+      cursor: crosshair;
+    }
+
+    .dog {
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+      border: 3px solid black;
+      background: white;
+    }
+
+    .dart {
+      width: 10px;
+      height: 10px;
+      background: black;
+      border-radius: 50%;
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+
+    .name {
+      margin-top: 15px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="board" onclick="throwDart(event)">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Golde33443.jpg" class="dog">
+  </div>
+
+  <div class="name">Kadir</div>
+
+  <script>
+    function throwDart(e) {
+      const board = e.currentTarget;
+      const rect = board.getBoundingClientRect();
+
+      const dart = document.createElement("div");
+      dart.className = "dart";
+
+      dart.style.left = (e.clientX - rect.left) + "px";
+      dart.style.top = (e.clientY - rect.top) + "px";
+
+      board.appendChild(dart);
+    }
+  </script>
+
+</body>
+</html>
